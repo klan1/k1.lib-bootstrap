@@ -21,9 +21,9 @@ class top_bar_ extends \k1lib\html\tag {
 
     /**
      * Parent element to append to
-     * @var \k1lib\html\tag
+     * @var \k1lib\html\tag|null
      */
-    protected $parent;
+    protected ?\k1lib\html\tag $parent = NULL;
 
     /**
      * Left dropdown menu
@@ -92,7 +92,7 @@ class top_bar_ extends \k1lib\html\tag {
      * @param \k1lib\html\tag|null $where Optional parent element to add under
      * @return \k1lib\html\li The created list item
      */
-    function add_menu_item($href, $label, \k1lib\html\tag $where = NULL): \k1lib\html\li {
+    function add_menu_item($href, $label, ?\k1lib\html\tag $where = NULL): \k1lib\html\li {
         if (empty($where)) {
             $li = $this->menu_left->append_li();
             $li->append_a($href, $label);
@@ -172,7 +172,7 @@ class top_bar_ extends \k1lib\html\tag {
      *
      * @return \k1lib\html\tag The parent element
      */
-    function get_parent() {
+    function get_parent(): ?\k1lib\html\tag {
         return $this->parent;
     }
 }

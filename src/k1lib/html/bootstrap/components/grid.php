@@ -44,7 +44,7 @@ class grid extends \k1lib\html\div {
      * @param int $num_cols Number of columns per row
      * @param \k1lib\html\tag|null $parent Optional parent element to attach to
      */
-    public function __construct($num_rows, $num_cols, \k1lib\html\tag $parent = NULL) {
+    public function __construct($num_rows, $num_cols, ?\k1lib\html\tag $parent = NULL) {
         self::require_assets();
         $this->parent = $parent;
 
@@ -61,7 +61,6 @@ class grid extends \k1lib\html\div {
             for ($row = 1; $row <= $num_rows; $row++) {
                 $this->append_row($num_cols, $row, $this->parent);
             }
-            return $parent;
         }
     }
 
